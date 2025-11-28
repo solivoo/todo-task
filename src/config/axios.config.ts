@@ -47,13 +47,12 @@ axiosInstance.interceptors.response.use(
                     window.location.href = '/login'
                     break
                     
-                case 403:
-                    
+                case 403:                    
                     console.error('Acceso prohibido - Sin permisos')
                     break
                     
                 case 404:
-                    console.error('Recurso no encontrado')
+                    console.error('Recurso no encontrado')                    
                     break
                     
                 case 500:

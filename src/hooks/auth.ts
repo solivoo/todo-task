@@ -42,7 +42,7 @@ const useAuth = () => {
         } catch (error) {
             throw error
         }
-}
+    }
     
     return {
         registerService,

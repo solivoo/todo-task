@@ -1,13 +1,14 @@
 import { useRef, useState, useMemo } from 'react'
 import useAuth from '../../hooks/auth'
 import './css/Register.css'
-import { Button, TextBox, ValidationGroup, Validator } from 'devextreme-react'
+import { Button, Form, TextBox, ValidationGroup, Validator } from 'devextreme-react'
 import { Button as TextBoxButton } from 'devextreme-react/text-box'
 import type { TextBoxTypes } from 'devextreme-react/text-box'
 import type { ButtonTypes } from 'devextreme-react/button'
 import type { ValidationGroupRef } from 'devextreme-react/validation-group'
 import { RequiredRule, EmailRule } from 'devextreme-react/validator'
 import notify from 'devextreme/ui/notify'
+import SignIn from './SignIn'
 
 interface IRegister {
     handleSignIn: () => void
@@ -29,7 +30,7 @@ const Register = ({ handleSignIn }: IRegister) => {
     const [formData, setFormData] = useState<IRegisterFormData>({ 
         name: '', 
         email: '', 
-        password: ''
+        password: ''        
     })
 
     const passwordButton = useMemo<ButtonTypes.Properties>(
@@ -45,12 +46,11 @@ const Register = ({ handleSignIn }: IRegister) => {
         [passwordMode],
     )
 
-    const handleRegister = async (e?: React.FormEvent) => {
-        e?.preventDefault()
-        
+    const handleRegister = async () => {
+       
         const validationResult = validationGroupRef.current?.instance().validate()
         
-        if (!validationResult?.isValid) {
+        if (validationResult?.isValid === false) {
             notify('Por favor completa todos los campos correctamente', 'warning', 3000)
             return
         }
@@ -90,7 +90,7 @@ const Register = ({ handleSignIn }: IRegister) => {
                         <p className='title-secondary'>Registro</p>
                         <p className='title-tertiary'>Ya tienes una cuenta? <a href="#" className='title-tertiary-link' onClick={handleSignIn}>Iniciar sesión</a></p>
                     </div>
-                    <form onSubmit={handleRegister} style={{ width: '100%' }}>
+                    
                         <ValidationGroup ref={validationGroupRef}>
                             <div className='sign-in-container-select-box' >
                                 <TextBox
@@ -99,12 +99,12 @@ const Register = ({ handleSignIn }: IRegister) => {
                                     placeholder="Ingrese su nombre de usuario"
                                     width="100%"
                                     value={formData.name}
-                                    onValueChanged={(e) => setFormData({ ...formData, name: e.value || '' })}
+                                    onValueChanged={(e) => setFormData({ ...formData, name: e.value || '' })} 
                                 >
                                     <Validator>
-                                        <RequiredRule message="El nombre de usuario es requerido" />
+                                        <RequiredRule message="El nombre de usuario es requerido" />                                        
                                     </Validator>
-                                </TextBox>
+                                </TextBox>                                
                                 
                                 <TextBox
                                     labelMode='outside'
@@ -112,11 +112,11 @@ const Register = ({ handleSignIn }: IRegister) => {
                                     placeholder="Ingrese su correo electrónico"
                                     width="100%"
                                     value={formData.email}
-                                    onValueChanged={(e) => setFormData({ ...formData, email: e.value || '' })}
+                                    onValueChanged={(e) => setFormData({ ...formData, email: e.value })}
                                 >
                                     <Validator>
                                         <RequiredRule message="El email es requerido" />
-                                        <EmailRule message="El email no es válido" />
+                                        <EmailRule message="El email no es válido" type="email"/>                                   
                                     </Validator>
                                 </TextBox>
 
@@ -143,14 +143,14 @@ const Register = ({ handleSignIn }: IRegister) => {
                                     text="Registrarse"
                                     type="default"
                                     width="100%"
-                                    height="50px"
-                                    useSubmitBehavior={true}
-                                    disabled={isLoading}
+                                    height="50px"                                    
+                                    disabled={isLoading}                                    
+                                    onClick={handleRegister}
                                 />
 
                             </div>
                         </ValidationGroup>
-                    </form>
+                    
                 </div>
 
                 <div className='register-container-footer' >
