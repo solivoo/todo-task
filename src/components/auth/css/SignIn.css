@@ -1,0 +1,108 @@
+.sign-in-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    
+    
+    background: var(--color-card-background);
+    position: relative;
+    
+}
+
+.sign-in-container-content{
+    width: 100%;
+    display: flex;
+    flex-direction: column;    
+    justify-content: space-between;    
+    gap: 20px;
+}
+
+.sign-in-container-title {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px 0;        
+}
+
+.title-primary {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-secondary-text, #777);
+    margin-bottom: 0;
+    letter-spacing: 0.2px;
+}
+
+.title-secondary {
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--color-primary-text, #222);
+    margin-bottom: 0;
+    margin-top: 5px;
+}
+
+.title-tertiary {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-tertiary-text, #999);
+    margin-top: 8px;
+}
+
+.title-tertiary-link {
+    color: var(--color-primary, #2365c3);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.sign-in-container-select-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;        
+}
+
+.sign-in-container-forgot-password {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.sign-in-forgot-password-text {
+    font-size: 14px;
+    color: var(--color-tertiary-text, #999);
+    margin: 0;
+}
+
+.sign-in-forgot-password-text-secondary {
+    font-size: 14px;
+    color: var(--color-primary-text);
+    cursor: pointer;    
+    text-decoration: underline;
+    margin: 0;
+}
+
+.sign-in-container-footer {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    
+}
+
+.sign-in-footer-text {
+    font-size: 12px;
+    color: var(--color-tertiary-text, #999);
+}
+
+.sign-in-footer-text-link {
+    color: var(--color-primary, #2365c3);
+    text-decoration: underline;
+    cursor: pointer;
+}
+

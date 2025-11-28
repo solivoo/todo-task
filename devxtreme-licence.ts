@@ -1,0 +1,1 @@
+export const licenseKey: string = 'ewogICJmb3JtYXQiOiAxLAogICJjdXN0b21lcklkIjogIjBkZmYyNzAxLWEwMzMtNDVhMi1iMDVhLWM3Mjk0YjgyMjczNSIsCiAgIm1heFZlcnNpb25BbGxvd2VkIjogMjQxCn0=.KGmXZeujiixbp9JU2CDSoBvfTSM+Vkdrknaxn8b6xBT9iz7TvXtw1CdRfgaCCwBHXmr52nU/6FDBHd4+KAmt0C/ZDAsMAE2q2CG6ezVgZuKjmdTjfXh9qs213A4F/tRYGDC3kg==';

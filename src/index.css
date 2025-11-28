@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* :root {
+    --color-primary-text: #167AA7;
+    --color-secondary-text: #A6A6A6;
+    --card-background-primary: #64B8ED;
+    --card-background-secondary: #F5F5F5;
+} */
+
+:root {
+    --color-primary-text: #167AA7;
+    --color-secondary-text: #A6A6A6;
+    --color-tertiary-text: #0e0e0e;
+    
+    --card-background-primary: #64B8ED;
+    --card-background-secondary: #F5F5F5;
+    --box-shadow-card: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+
+    --color-card-background: #fff;
+    --color-card-background-secondary: linear-gradient(to bottom, #64B8ED, #32a8df);
+}
+
